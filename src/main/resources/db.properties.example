@@ -1,0 +1,5 @@
+# Copier ce fichier en "db.properties" (même dossier) et renseigner vos identifiants.
+# db.properties est ignoré par Git : ne jamais le committer.
+db.url=jdbc:mysql://localhost:3306/smart_restaurant?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8
+db.user=root
+db.password=

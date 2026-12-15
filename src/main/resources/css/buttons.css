@@ -1,0 +1,4 @@
+/* [TOUS] Boutons */
+.btn-primary { -fx-background-color: #F97316; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand; }
+.btn-danger  { -fx-background-color: #EF4444; -fx-text-fill: white; -fx-background-radius: 6; }
+.btn-success { -fx-background-color: #22C55E; -fx-text-fill: white; -fx-background-radius: 6; }

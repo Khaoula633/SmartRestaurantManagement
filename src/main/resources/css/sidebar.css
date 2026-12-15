@@ -1,0 +1,5 @@
+/* [TOUS] Barre latérale */
+.sidebar { -fx-background-color: #0F1B3D; -fx-padding: 12; }
+.sidebar-button { -fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; }
+.sidebar-button:hover { -fx-background-color: #1E2A52; }
+.sidebar-button-active { -fx-background-color: #F97316; -fx-text-fill: white; }

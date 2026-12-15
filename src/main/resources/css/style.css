@@ -1,0 +1,12 @@
+/* [TOUS] Thème général */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-base: #ffffff;
+    -color-navy: #0F1B3D;
+    -color-orange: #F97316;
+    -fx-background-color: #F3F4F6;
+}
+.placeholder {
+    -fx-font-size: 20px;
+    -fx-text-fill: #0F1B3D;
+}

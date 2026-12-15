@@ -1,0 +1,25 @@
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+
+# Java
+*.class
+*.log
+
+# Configuration locale (mot de passe MySQL) - NE JAMAIS COMMITTER
+src/main/resources/db.properties
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Factures générées
+factures/
