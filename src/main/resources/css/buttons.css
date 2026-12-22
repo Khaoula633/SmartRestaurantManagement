@@ -1,4 +1,13 @@
 /* [TOUS] Boutons */
-.btn-primary { -fx-background-color: #F97316; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand; }
-.btn-danger  { -fx-background-color: #EF4444; -fx-text-fill: white; -fx-background-radius: 6; }
-.btn-success { -fx-background-color: #22C55E; -fx-text-fill: white; -fx-background-radius: 6; }
+.btn-primary { -fx-background-color: #F97316; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-primary:hover { -fx-background-color: #EA580C; }
+.btn-danger  { -fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-danger:hover { -fx-background-color: #DC2626; }
+.btn-success { -fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-success:hover { -fx-background-color: #16A34A; }
+.btn-light   { -fx-background-color: white; -fx-text-fill: #0F1B3D; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand; }
+.btn-light:hover { -fx-border-color: #F97316; }
+.btn-login { -fx-background-color: linear-gradient(to right, #F97316, #FB923C); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 11 18; -fx-cursor: hand; }
+.btn-login:hover { -fx-background-color: #EA580C; }
+.btn-icon-edit   { -fx-background-color: #FFEDD5; -fx-text-fill: #EA580C; -fx-background-radius: 7; -fx-padding: 5 9; -fx-cursor: hand; }
+.btn-icon-delete { -fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-background-radius: 7; -fx-padding: 5 9; -fx-cursor: hand; }

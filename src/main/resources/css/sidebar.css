@@ -1,5 +1,14 @@
 /* [TOUS] Barre latérale */
-.sidebar { -fx-background-color: #0F1B3D; -fx-padding: 12; }
-.sidebar-button { -fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; }
+.sidebar { -fx-background-color: #0F1B3D; -fx-padding: 14 12; -fx-spacing: 3; }
+.sidebar-logo { -fx-padding: 4 0 16 0; -fx-alignment: CENTER; -fx-spacing: 0; }
+.sidebar-logo-icon { -fx-font-size: 30px; -fx-text-fill: white; }
+.sidebar-brand { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; }
+.sidebar-brand-sub { -fx-text-fill: #F97316; -fx-font-weight: bold; -fx-font-size: 12px; }
+.sidebar-button {
+    -fx-background-color: transparent; -fx-text-fill: #D5DCF2; -fx-alignment: CENTER_LEFT;
+    -fx-padding: 9 14; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;
+}
 .sidebar-button:hover { -fx-background-color: #1E2A52; }
-.sidebar-button-active { -fx-background-color: #F97316; -fx-text-fill: white; }
+.sidebar-button-active, .sidebar-button-active:hover {
+    -fx-background-color: #F97316; -fx-text-fill: white; -fx-font-weight: bold;
+}

@@ -1,12 +1,148 @@
-/* [TOUS] Thème général */
+/* [TOUS] Thème général : bleu nuit + orange */
 .root {
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
-    -fx-base: #ffffff;
-    -color-navy: #0F1B3D;
-    -color-orange: #F97316;
-    -fx-background-color: #F3F4F6;
+    -fx-font-size: 13px;
+    -fx-base: #ececec;
+    -fx-background-color: #EEF1F6;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
-.placeholder {
-    -fx-font-size: 20px;
-    -fx-text-fill: #0F1B3D;
+.label { -fx-text-fill: #1F2A44; }
+.placeholder { -fx-font-size: 20px; -fx-text-fill: #0F1B3D; }
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+    -fx-background-color: #0F1B3D;
+    -fx-padding: 10 22 10 18;
+    -fx-border-color: #F97316;
+    -fx-border-width: 0 0 3 0;
+    -fx-spacing: 14;
 }
+.topbar-title { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.topbar-burger { -fx-text-fill: white; -fx-font-size: 18px; }
+.topbar-user { -fx-text-fill: white; -fx-font-weight: bold; }
+.topbar-demo { -fx-text-fill: #FDBA74; -fx-font-size: 11px; -fx-font-weight: bold; }
+.avatar {
+    -fx-background-color: #F97316; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-background-radius: 50; -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34; -fx-alignment: CENTER;
+}
+.avatar-blue   { -fx-background-color: #3B82F6; }
+.avatar-green  { -fx-background-color: #22C55E; }
+.avatar-purple { -fx-background-color: #8B5CF6; }
+
+/* ---------- Pages et cartes ---------- */
+.page-scroll, .page-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.page-title { -fx-text-fill: #0F1B3D; -fx-font-size: 22px; -fx-font-weight: bold; }
+.section-title { -fx-text-fill: #0F1B3D; -fx-font-size: 15px; -fx-font-weight: bold; }
+.muted { -fx-text-fill: #64748B; }
+.card {
+    -fx-background-color: white; -fx-background-radius: 14; -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15,27,61,0.10), 14, 0, 0, 3);
+}
+.stat-card-orange, .stat-card-blue, .stat-card-red, .stat-card-green {
+    -fx-background-radius: 14; -fx-padding: 16 18; -fx-spacing: 4;
+    -fx-effect: dropshadow(gaussian, rgba(15,27,61,0.08), 12, 0, 0, 2);
+}
+.stat-card-orange { -fx-background-color: #FDEBD9; }
+.stat-card-blue   { -fx-background-color: #DCE8FD; }
+.stat-card-red    { -fx-background-color: #FDE0E0; }
+.stat-card-green  { -fx-background-color: #DFF4E3; }
+.stat-icon  { -fx-font-size: 30px; }
+.stat-title { -fx-text-fill: #1F2A44; -fx-font-weight: bold; }
+.stat-value { -fx-text-fill: #0F1B3D; -fx-font-size: 24px; -fx-font-weight: bold; }
+.stat-delta { -fx-text-fill: #16A34A; -fx-font-weight: bold; }
+
+/* ---------- Champs ---------- */
+.search-field {
+    -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 10;
+    -fx-background-radius: 10; -fx-padding: 9 14;
+}
+.search-field:focused { -fx-border-color: #F97316; }
+.form-field {
+    -fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8;
+    -fx-background-radius: 8; -fx-padding: 8 10;
+}
+.form-field:focused { -fx-border-color: #F97316; }
+
+/* ---------- Badges ---------- */
+.badge { -fx-background-radius: 10; -fx-padding: 3 12; -fx-font-size: 11px; -fx-font-weight: bold; }
+.badge-role     { -fx-background-color: #FFE4CC; -fx-text-fill: #C2410C; }
+.badge-actif    { -fx-background-color: #DCFCE7; -fx-text-fill: #15803D; }
+.badge-inactif  { -fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; }
+.badge-libre    { -fx-background-color: #DCFCE7; -fx-text-fill: #15803D; }
+.badge-occupee  { -fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; }
+.badge-reservee { -fx-background-color: #FEF3C7; -fx-text-fill: #B45309; }
+
+/* ---------- Connexion ---------- */
+.login-left  { -fx-background-color: linear-gradient(to bottom right, #1c1411, #5a2d10 60%, #9a4a12); }
+.login-left-text { -fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 15px; }
+.login-stripe { -fx-background-color: linear-gradient(to bottom, #F97316, #FB923C, #F97316); }
+.login-right { -fx-background-color: linear-gradient(to bottom, #0F1B3D, #0A1230); }
+.login-logo  { -fx-font-size: 54px; -fx-text-fill: white; }
+.login-title { -fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-alignment: CENTER; }
+.login-sub   { -fx-text-fill: #C9D3EE; }
+.login-field {
+    -fx-background-color: #1B2A52; -fx-text-fill: white; -fx-prompt-text-fill: #9AA6C4;
+    -fx-background-radius: 8; -fx-border-color: #2B3C6E; -fx-border-radius: 8; -fx-padding: 11 12;
+}
+.login-field:focused { -fx-border-color: #F97316; }
+.login-error { -fx-text-fill: #FCA5A5; -fx-font-size: 12px; }
+.login-check { -fx-text-fill: #C9D3EE; }
+.login-link  { -fx-text-fill: #FDBA74; -fx-font-size: 11px; -fx-border-color: transparent; }
+
+/* ---------- Réservations ---------- */
+.res-row { -fx-background-color: #F8FAFC; -fx-background-radius: 10; -fx-padding: 12 14; -fx-spacing: 14; }
+.res-time { -fx-font-weight: bold; -fx-text-fill: #0F1B3D; -fx-min-width: 50; }
+.res-name { -fx-text-fill: #0F1B3D; -fx-font-weight: bold; }
+
+/* ---------- Tables / plan de salle ---------- */
+.table-card { -fx-background-radius: 14; -fx-border-radius: 14; -fx-border-width: 2; -fx-padding: 14; -fx-spacing: 6; -fx-alignment: CENTER; -fx-cursor: hand; }
+.table-card-libre    { -fx-background-color: #ECFDF3; -fx-border-color: #22C55E; }
+.table-card-occupee  { -fx-background-color: #FEF2F2; -fx-border-color: #EF4444; }
+.table-card-reservee { -fx-background-color: #FFFBEB; -fx-border-color: #F59E0B; }
+.table-card-number { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #0F1B3D; }
+.floor { -fx-background-color: #FFF9F2; -fx-background-radius: 16; -fx-border-color: #F5D9BC; -fx-border-style: dashed; -fx-border-radius: 16; -fx-border-width: 2; -fx-padding: 24; }
+.legend-dot { -fx-background-radius: 50; -fx-min-width: 12; -fx-min-height: 12; -fx-max-width: 12; -fx-max-height: 12; }
+.dot-libre { -fx-background-color: #22C55E; } .dot-occupee { -fx-background-color: #EF4444; } .dot-reservee { -fx-background-color: #F59E0B; }
+
+/* ---------- Activité / plats populaires ---------- */
+.rank-circle { -fx-background-color: #FDEBD9; -fx-text-fill: #C2410C; -fx-font-weight: bold; -fx-background-radius: 50; -fx-min-width: 30; -fx-min-height: 30; -fx-max-width: 30; -fx-max-height: 30; -fx-alignment: CENTER; }
+.list-row { -fx-padding: 8 0; -fx-border-color: transparent transparent #F1F5F9 transparent; -fx-spacing: 10; -fx-alignment: CENTER_LEFT; }
+
+/* ---------- Graphiques ---------- */
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: #EEF1F6; }
+.default-color0.chart-series-line { -fx-stroke: #F97316; -fx-stroke-width: 2.5px; }
+.default-color1.chart-series-line { -fx-stroke: #3B82F6; -fx-stroke-width: 2.5px; }
+.default-color0.chart-line-symbol { -fx-background-color: #F97316, white; }
+.default-color1.chart-line-symbol { -fx-background-color: #3B82F6, white; }
+.default-color0.chart-bar { -fx-bar-fill: #F97316; }
+.default-color1.chart-bar { -fx-bar-fill: #3B82F6; }
+.default-color0.chart-pie { -fx-pie-color: #F97316; }
+.default-color1.chart-pie { -fx-pie-color: #3B82F6; }
+.default-color2.chart-pie { -fx-pie-color: #22C55E; }
+.default-color3.chart-pie { -fx-pie-color: #FBBF24; }
+.default-color4.chart-pie { -fx-pie-color: #8B5CF6; }
+.default-color5.chart-pie { -fx-pie-color: #EC4899; }
+
+/* Texte des graphiques (axes, légende) */
+.axis { -fx-tick-label-fill: #64748B; -fx-font-size: 12px; }
+.axis-label { -fx-text-fill: #64748B; }
+.chart-legend { -fx-background-color: transparent; }
+.chart-legend-item { -fx-text-fill: #1F2A44; }
+.chart-legend .label { -fx-text-fill: #1F2A44; }
+.chart-pie-label { -fx-fill: #1F2A44; }
+.chart-title { -fx-text-fill: #0F1B3D; }
+
+/* Calendrier des réservations */
+.cal-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F1B3D; }
+.cal-nav { -fx-background-color: transparent; -fx-text-fill: #0F1B3D; -fx-font-size: 16px; -fx-cursor: hand; }
+.cal-nav:hover { -fx-background-color: #F1F5F9; -fx-background-radius: 8; }
+.cal-dayname { -fx-text-fill: #0F1B3D; -fx-font-weight: bold; -fx-font-size: 12px; -fx-alignment: CENTER; }
+.cal-day { -fx-background-color: transparent; -fx-text-fill: #1F2A44; -fx-background-radius: 50; -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36; -fx-padding: 0; -fx-cursor: hand; }
+.cal-day:hover { -fx-background-color: #FDEBD9; }
+.cal-day-other { -fx-text-fill: #CBD5E1; }
+.cal-day-today { -fx-border-color: #F97316; -fx-border-radius: 50; }
+.cal-day-selected, .cal-day-selected:hover { -fx-background-color: #F97316; -fx-text-fill: white; -fx-font-weight: bold; }

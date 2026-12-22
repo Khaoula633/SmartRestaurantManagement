@@ -183,9 +183,9 @@ ORDER BY quantite_vendue DESC;
 -- ============================================================
 INSERT INTO roles (nom) VALUES ('GERANT'), ('SERVEUR'), ('CUISINIER'), ('CAISSIER');
 
--- Compte gérant par défaut : à remplacer par un vrai hash BCrypt depuis l'application
+-- Compte gérant par défaut : login admin / mot de passe admin123 (hash BCrypt). À changer après la première connexion.
 INSERT INTO utilisateurs (nom, prenom, login, mot_de_passe, role_id)
-VALUES ('Admin', 'Admin', 'admin', 'CHANGER_PAR_HASH_BCRYPT', 1);
+VALUES ('Admin', 'Admin', 'admin', '$2a$10$4SOz.7w8Ml1R2xmXc/d3Kuz7fXzHzNw4D9.JItK5wiCICPxi1eI7a', 1);
 
 INSERT INTO tables_restaurant (numero, capacite) VALUES (1,2),(2,4),(3,4),(4,6);
 

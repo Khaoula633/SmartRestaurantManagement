@@ -1,3 +1,13 @@
 /* [TOUS] Tableaux */
-.table-view .column-header-background { -fx-background-color: #0F1B3D; }
-.table-view .column-header .label { -fx-text-fill: white; }
+.table-view { -fx-background-color: transparent; -fx-padding: 0; -fx-background-insets: 0; }
+.table-view .column-header-background { -fx-background-color: white; -fx-border-color: transparent transparent #E5E7EB transparent; }
+.table-view .column-header { -fx-background-color: white; -fx-size: 40; }
+.table-view .column-header .label { -fx-text-fill: #0F1B3D; -fx-font-weight: bold; }
+.table-view .filler { -fx-background-color: white; }
+.table-row-cell { -fx-background-color: white; -fx-border-color: transparent transparent #F1F5F9 transparent; -fx-cell-size: 56; }
+.table-row-cell:odd { -fx-background-color: white; }
+.table-row-cell:selected { -fx-background-color: #FFF3E6; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #0F1B3D; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-text-fill: #1F2A44; -fx-border-color: transparent; }
+.table-view .placeholder .label { -fx-text-fill: #94A3B8; }
+.table-view .column-header .label { -fx-alignment: CENTER_LEFT; }

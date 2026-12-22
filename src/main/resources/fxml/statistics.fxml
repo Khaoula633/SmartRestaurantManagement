@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
-
-<!-- [KHAWLA] Écran : statistics -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Statistics - à développer" styleClass="placeholder"/>
-</StackPane>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="root" spacing="14"
+      style="-fx-padding: 24;" fx:controller="com.restaurant.controller.StatisticsController"/>

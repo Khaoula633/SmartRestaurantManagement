@@ -1,8 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<!-- [KHAWLA] Écran : login -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Smart Restaurant Management - à développer" styleClass="placeholder"/>
-</StackPane>
+<!-- [KHAWLA] Écran de connexion -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.LoginController">
+    <StackPane fx:id="leftPane" styleClass="login-left" HBox.hgrow="ALWAYS" prefWidth="640">
+        <Region styleClass="login-shade"/>
+        <VBox alignment="CENTER" spacing="6">
+            <ImageView fitWidth="190" preserveRatio="true" smooth="true"><Image url="@/images/logo.png"/></ImageView>
+            <Label text="Smart&#10;Restaurant" styleClass="login-brand"/>
+            <Label text="Management" styleClass="login-brand-sub"/><Label text="Manage  •  Serve  •  Grow" styleClass="login-tagline"/>
+        </VBox>
+    </StackPane>
+    <VBox styleClass="login-right" alignment="CENTER" prefWidth="520" minWidth="440">
+        <VBox alignment="CENTER" spacing="14" maxWidth="330">
+            <HBox alignment="CENTER" spacing="40">
+                <Label text="Connexion" styleClass="auth-tab"/>
+                <Hyperlink text="Inscription" styleClass="login-link" onAction="#onSignUp"/>
+            </HBox>
+            <Label text="Bienvenue !" styleClass="login-title"/>
+            <Label text="Connectez-vous à votre compte" styleClass="login-sub"/>
+            <Region minHeight="6"/>
+            <TextField fx:id="loginField" promptText="Email ou nom d’utilisateur" styleClass="login-field" maxWidth="Infinity" onAction="#onLogin"/>
+            <HBox spacing="6" alignment="CENTER">
+                <StackPane HBox.hgrow="ALWAYS">
+                    <PasswordField fx:id="passwordField" promptText="Mot de passe" styleClass="login-field" maxWidth="Infinity" onAction="#onLogin"/>
+                    <TextField fx:id="visibleField" promptText="Mot de passe" styleClass="login-field" visible="false" onAction="#onLogin"/>
+                </StackPane>
+                <Button styleClass="btn-light" minHeight="40" onAction="#onTogglePassword"><graphic><Region styleClass="icon, i-eye"/></graphic></Button>
+            </HBox>
+            <Label fx:id="errorLabel" styleClass="login-error" wrapText="true" visible="false" managed="false"/>
+            <HBox alignment="CENTER_LEFT">
+                <CheckBox text="Se souvenir de moi" styleClass="login-check"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Mot de passe oublié ?" styleClass="login-link" onAction="#onForgotPassword"/>
+            </HBox>
+            <Button text="Se connecter" styleClass="btn-login" maxWidth="Infinity" defaultButton="true" onAction="#onLogin"/>
+            <Label text="─────────   ou   ─────────" styleClass="muted"/>
+            <Button text="G   Continuer avec Google" styleClass="btn-light" maxWidth="Infinity" onAction="#onGoogle"/>
+            <Hyperlink text="Pas de compte ? Inscrivez-vous" styleClass="login-link" onAction="#onSignUp"/>
+        </VBox>
+    </VBox>
+</HBox>

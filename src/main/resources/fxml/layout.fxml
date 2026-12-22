@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- [KHAWLA] Cadre commun : sidebar + barre du haut. L'id de chaque bouton = nom du FXML ouvert. -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.controller.MainLayoutController">
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="200" minWidth="200">
+            <VBox alignment="CENTER" spacing="6">
+            <ImageView fitWidth="84" preserveRatio="true" smooth="true"><Image url="@/images/logo.png"/></ImageView>
+            <Label text="Smart&#10;Restaurant" styleClass="side-title"/>
+            <Label text="Management" styleClass="side-sub"/>
+        </VBox>
+            <Button id="dashboard"    text="Tableau de bord"    maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-dashboard"/></graphic>
+            </Button>
+            <Button id="users"        text="Utilisateurs" maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-users"/></graphic>
+            </Button>
+            <Button id="tables"       text="Tables"       maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-tables"/></graphic>
+            </Button>
+            <Button id="reservations" text="Réservations" maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-reservations"/></graphic>
+            </Button>
+            <Button id="menu"         text="Menus"        maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-menu"/></graphic>
+            </Button>
+            <Button id="stock"        text="Stocks"       maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-stock"/></graphic>
+            </Button>
+            <Button id="orders"       text="Commandes"    maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-orders"/></graphic>
+            </Button>
+            <Button id="kitchen"      text="Cuisine"      maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-kitchen"/></graphic>
+            </Button>
+            <Button id="cashier"      text="Facturation"  maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-cashier"/></graphic>
+            </Button>
+            <Button id="statistics"   text="Rapports"     maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-statistics"/></graphic>
+            </Button>
+            <Button id="settings"     text="Paramètres"    maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-settings"/></graphic>
+            </Button>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button id="logout"       text="Déconnexion"   maxWidth="Infinity" styleClass="sidebar-button" onAction="#onNavigate">
+                <graphic><Region styleClass="icon, i-logout"/></graphic>
+            </Button>
+        </VBox>
+    </left>
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="topbar">
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="demoLabel" text="MODE DÉMO (base indisponible)" styleClass="topbar-demo"/>
+            <Region styleClass="icon, i-bell"/>
+            <Label fx:id="avatarLabel" text="K" styleClass="avatar"/>
+            <Label fx:id="userLabel" text="Utilisateur" styleClass="topbar-user"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="content"/>
+    </center>
+</BorderPane>

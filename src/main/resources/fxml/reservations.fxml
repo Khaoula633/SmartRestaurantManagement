@@ -1,8 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<!-- [KHAWLA] Écran : reservations -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Reservations - à développer" styleClass="placeholder"/>
-</StackPane>
+<!-- [KHAWLA] Réservations : calendrier à gauche, liste du jour à droite -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="16"
+      fx:controller="com.restaurant.controller.ReservationController">
+    <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Réservations" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="＋  Nouvelle réservation" styleClass="btn-primary" onAction="#onNew"/>
+    </HBox>
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+        <StackPane fx:id="calendarHolder" styleClass="card" prefWidth="360" minWidth="340" maxWidth="380" alignment="TOP_CENTER" VBox.vgrow="NEVER"/>
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+            <Label fx:id="dateTitle" styleClass="section-title"/>
+            <VBox fx:id="listBox" spacing="8"/>
+        </VBox>
+    </HBox>
+</VBox>
