@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<!-- [WISSAL] Écran : menu -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Menu - à développer" styleClass="placeholder"/>
-</StackPane>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.controller.MenuController"
+            stylesheets="@../css/wissal.css" styleClass="page">
+    <top>
+        <VBox spacing="10">
+            <BorderPane.margin><Insets bottom="14"/></BorderPane.margin>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Gestion du Menu" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="countLabel" styleClass="muted"/>
+                <Button text="+ Ajouter un plat" onAction="#onAddDish" styleClass="primary-button"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher un plat..." prefWidth="300"/>
+                <ComboBox fx:id="categoryFilter" prefWidth="200"/>
+                <ComboBox fx:id="availabilityFilter" prefWidth="160"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+            <FlowPane fx:id="cardsPane" hgap="16" vgap="16" prefWrapLength="900">
+                <padding><Insets top="4" bottom="10" left="4" right="4"/></padding>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+</BorderPane>

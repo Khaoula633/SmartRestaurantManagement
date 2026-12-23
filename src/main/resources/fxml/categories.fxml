@@ -1,8 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<!-- [WISSAL] Écran : categories -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Categories - à développer" styleClass="placeholder"/>
-</StackPane>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.controller.CategoryController"
+            stylesheets="@../css/wissal.css" styleClass="page">
+    <top>
+        <Label text="Gestion des catégories" styleClass="page-title">
+            <BorderPane.margin><Insets bottom="14"/></BorderPane.margin>
+        </Label>
+    </top>
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colName" text="Nom" prefWidth="220"/>
+                <TableColumn fx:id="colDescription" text="Description" prefWidth="380"/>
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="10" prefWidth="300" styleClass="form-panel">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+            <Label text="Catégorie" styleClass="form-title"/>
+            <Label text="Nom *" styleClass="field-label"/>
+            <TextField fx:id="nameField" promptText="ex. Entrées"/>
+            <Label text="Description" styleClass="field-label"/>
+            <TextArea fx:id="descriptionArea" prefRowCount="4" wrapText="true"/>
+            <Button text="Ajouter" onAction="#onAdd" styleClass="primary-button" maxWidth="Infinity"/>
+            <Button text="Modifier la sélection" onAction="#onUpdate" styleClass="secondary-button" maxWidth="Infinity"/>
+            <Button text="Supprimer la sélection" onAction="#onDelete" styleClass="danger-button" maxWidth="Infinity"/>
+            <Button text="Vider le formulaire" onAction="#onClear" styleClass="secondary-button" maxWidth="Infinity"/>
+        </VBox>
+    </right>
+</BorderPane>
