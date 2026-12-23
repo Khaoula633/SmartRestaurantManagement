@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<!-- [ABDELHADI] Écran : orders -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Orders - à développer" styleClass="placeholder"/>
-</StackPane>
+<!-- [ABDELHADI] Gestion des commandes -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.OrderController" spacing="16">
+    <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox>
+            <Label text="Gestion des Commandes" styleClass="page-title"/>
+            <Label text="Suivez et gérez les commandes en cours" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" text="Total : 0 commandes" styleClass="muted"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Toutes" styleClass="tab-chip" onAction="#onFilterAll"/>
+        <Button text="En attente" styleClass="tab-chip" onAction="#onFilterPending"/>
+        <Button text="En cuisine" styleClass="tab-chip" onAction="#onFilterKitchen"/>
+        <Button text="Prêtes" styleClass="tab-chip" onAction="#onFilterReady"/>
+        <Button text="Servies" styleClass="tab-chip" onAction="#onFilterServed"/>
+    </HBox>
+
+    <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCode" text="#Commande" prefWidth="120"/>
+            <TableColumn fx:id="colTable" text="Table" prefWidth="100"/>
+            <TableColumn fx:id="colServeur" text="Serveur" prefWidth="150"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="130"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="110"/>
+            <TableColumn fx:id="colStatus" text="Statut" prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Envoyer en cuisine" styleClass="btn-primary" onAction="#onMarkPreparing"/>
+        <Button text="Marquer prête" onAction="#onMarkReady"/>
+        <Button text="Marquer servie" onAction="#onMarkServed"/>
+        <Button text="Annuler" onAction="#onCancelOrder"/>
+    </HBox>
+</VBox>

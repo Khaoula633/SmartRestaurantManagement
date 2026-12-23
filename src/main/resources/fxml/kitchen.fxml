@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<!-- [ABDELHADI] Écran : kitchen -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Kitchen - à développer" styleClass="placeholder"/>
-</StackPane>
+<!-- [ABDELHADI] Interface Cuisine -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.KitchenController" spacing="16">
+    <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox>
+            <Label text="Interface Cuisine" styleClass="page-title"/>
+            <Label text="Commandes en attente et en cours de préparation" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualiser" styleClass="btn-primary" onAction="#refreshTickets"/>
+    </HBox>
+
+    <FlowPane fx:id="ticketsPane" hgap="16" vgap="16" VBox.vgrow="ALWAYS"/>
+</VBox>

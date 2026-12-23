@@ -92,3 +92,4 @@
 .label.side-title { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-alignment: CENTER; }
 .label.side-sub { -fx-text-fill: white; -fx-font-size: 13px; }
 .sidebar { -fx-background-color: #1C1C1F; }
+.radio-button { -fx-text-fill: #17181C; }
