@@ -15,16 +15,19 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.stage.FileChooser;
 
+import java.io.File;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Écran menu.fxml : cartes de plats (comme la maquette), recherche, filtres,
+ * Écran menu.fxml : cartes de plats, recherche, filtres,
  * ajout / modification / activation / suppression (F-21, F-22, F-25).
- *
- * Photos : placez dishes/<id>.jpg (ou .png) dans src/main/resources/images/dishes/.
  */
 public class MenuController {
 
@@ -85,7 +88,7 @@ public class MenuController {
         VBox card = new VBox(6);
         card.getStyleClass().add("dish-card");
         if (!d.isAvailable()) card.getStyleClass().add("dish-card-off");
-        card.setPrefWidth(230);
+        card.setPrefWidth(260); // élargi pour éviter que les boutons soient coupés
 
         Label name = new Label(d.getName());
         name.getStyleClass().add("dish-name");
@@ -116,18 +119,33 @@ public class MenuController {
     }
 
     private Node buildImage(Dish d) {
-        for (String ext : new String[]{"jpg", "jpeg", "png"}) {
-            URL url = getClass().getResource("/images/dishes/" + d.getId() + "." + ext);
-            if (url != null) {
-                ImageView iv = new ImageView(new Image(url.toExternalForm(), 218, 130, false, true));
-                iv.setFitWidth(218);
+        // 1. Priorité au chemin enregistré dans la base de données (ex: uploads/plats/...)
+        String dbPath = d.getImagePath();
+        if (dbPath != null && !dbPath.isBlank()) {
+            File f = new File(dbPath);
+            if (f.exists()) {
+                ImageView iv = new ImageView(new Image(f.toURI().toString(), 248, 130, false, true));
+                iv.setFitWidth(248);
                 iv.setFitHeight(130);
                 return iv;
             }
         }
+
+        // 2. Sinon, cherche dans src/main/resources/images/dishes/<id>.jpg
+        for (String ext : new String[]{"jpg", "jpeg", "png"}) {
+            URL url = getClass().getResource("/images/dishes/" + d.getId() + "." + ext);
+            if (url != null) {
+                ImageView iv = new ImageView(new Image(url.toExternalForm(), 248, 130, false, true));
+                iv.setFitWidth(248);
+                iv.setFitHeight(130);
+                return iv;
+            }
+        }
+
+        // 3. Sinon, affiche l'icône par défaut
         StackPane placeholder = new StackPane(new Label("🍽"));
         placeholder.getStyleClass().add("dish-image-placeholder");
-        placeholder.setPrefSize(218, 130);
+        placeholder.setPrefSize(248, 130);
         return placeholder;
     }
 
@@ -186,6 +204,50 @@ public class MenuController {
         CheckBox availableBox = new CheckBox("Disponible");
         availableBox.setSelected(true);
 
+        // Sélecteur d'image (à l'intérieur du dialogue)
+        final String[] selectedImagePath = { existing != null ? existing.getImagePath() : null };
+        Button chooseImageBtn = new Button("Choisir une image");
+        Label imageLabel = new Label("Aucune image");
+        ImageView preview = new ImageView();
+        preview.setFitWidth(100);
+        preview.setFitHeight(70);
+        preview.setPreserveRatio(true);
+
+        if (selectedImagePath[0] != null && !selectedImagePath[0].isBlank()) {
+            File f = new File(selectedImagePath[0]);
+            if (f.exists()) {
+                imageLabel.setText(f.getName());
+                preview.setImage(new Image(f.toURI().toString()));
+            }
+        }
+
+        chooseImageBtn.setOnAction(e -> {
+            FileChooser fc = new FileChooser();
+            fc.setTitle("Choisir une photo du plat");
+            fc.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg")
+            );
+            File file = fc.showOpenDialog(chooseImageBtn.getScene().getWindow());
+            if (file != null) {
+                try {
+                    Path destDir = Path.of("uploads", "plats");
+                    Files.createDirectories(destDir);
+                    String fileName = System.currentTimeMillis() + "_" + file.getName();
+                    Path destFile = destDir.resolve(fileName);
+                    Files.copy(file.toPath(), destFile, StandardCopyOption.REPLACE_EXISTING);
+
+                    selectedImagePath[0] = destFile.toString();
+                    imageLabel.setText(file.getName());
+                    preview.setImage(new Image(destFile.toUri().toString()));
+                } catch (Exception ex) {
+                    UiUtil.error("Erreur lors de la copie de l'image : " + ex.getMessage());
+                }
+            }
+        });
+
+        HBox imageBox = new HBox(10, chooseImageBtn, imageLabel, preview);
+        imageBox.setAlignment(Pos.CENTER_LEFT);
+
         if (existing != null) {
             nameField.setText(existing.getName());
             categories.stream().filter(c -> c.getId() == existing.getCategoryId()).findFirst().ifPresent(categoryBox::setValue);
@@ -204,10 +266,10 @@ public class MenuController {
         grid.addRow(1, new Label("Catégorie *"), categoryBox);
         grid.addRow(2, new Label("Prix (DH) *"), priceField);
         grid.addRow(3, new Label("Description"), descArea);
-        grid.add(availableBox, 1, 4);
+        grid.addRow(4, new Label("Image"), imageBox);
+        grid.add(availableBox, 1, 5);
         dialog.getDialogPane().setContent(grid);
 
-        // En cas d'erreur de saisie, on garde la fenêtre ouverte.
         Button ok = (Button) dialog.getDialogPane().lookupButton(okType);
         ok.addEventFilter(ActionEvent.ACTION, ev -> {
             try {
@@ -217,6 +279,7 @@ public class MenuController {
                 d.setPrice(UiUtil.parseDecimal(priceField.getText(), "Le prix"));
                 d.setDescription(descArea.getText());
                 d.setAvailable(availableBox.isSelected());
+                d.setImagePath(selectedImagePath[0]); // sauvegarde le chemin pour la BDD
                 if (existing == null) dishService.add(d); else dishService.update(d);
             } catch (ServiceException ex) {
                 UiUtil.error(ex.getMessage());
@@ -225,5 +288,33 @@ public class MenuController {
         });
 
         if (dialog.showAndWait().filter(b -> b == okType).isPresent()) refresh();
+    }
+
+    @FXML
+    private void onOpenCategories() {
+        try {
+            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/categories.fxml"));
+            javafx.stage.Stage stage = new javafx.stage.Stage();
+            stage.setTitle("Gestion des catégories");
+            stage.setScene(new javafx.scene.Scene(root, 900, 520));
+            stage.showAndWait();
+            loadCategoryFilter();
+            refresh();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void onOpenRecipes() {
+        try {
+            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/recipes.fxml"));
+            javafx.stage.Stage stage = new javafx.stage.Stage();
+            stage.setTitle("Gestion des recettes");
+            stage.setScene(new javafx.scene.Scene(root, 900, 520));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

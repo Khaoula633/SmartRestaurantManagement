@@ -15,6 +15,7 @@
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
         <Label fx:id="countLabel" text="Total : 0 commandes" styleClass="muted"/>
+        <Button text="+ Nouvelle commande" styleClass="btn-primary" onAction="#onNewOrder"/>
     </HBox>
 
     <HBox spacing="10">

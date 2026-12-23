@@ -11,7 +11,15 @@ public class Dish {
     private BigDecimal price = BigDecimal.ZERO;
     private boolean available = true;
     private String categoryName; // rempli par les jointures, pour l'affichage
+    private String imagePath;
 
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
     public Dish() {}
 
     public int getId() { return id; }

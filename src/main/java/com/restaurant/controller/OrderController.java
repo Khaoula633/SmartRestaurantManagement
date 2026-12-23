@@ -1,22 +1,33 @@
 package com.restaurant.controller;
 
+import com.restaurant.model.Dish;
 import com.restaurant.model.Order;
 import com.restaurant.model.OrderItem;
+import com.restaurant.model.RestaurantTable;
 import com.restaurant.model.enums.OrderStatus;
+import com.restaurant.service.DishService;
 import com.restaurant.service.OrderService;
+import com.restaurant.service.ServiceException;
+import com.restaurant.service.TableService;
 import com.restaurant.session.AccessControl;
 import com.restaurant.session.UserSession;
 import com.restaurant.util.UiHelper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Gestion des commandes. [ABDELHADI] */
@@ -33,6 +44,9 @@ public class OrderController {
     @FXML private HBox actionBar;
 
     private final OrderService orderService = new OrderService();
+    private final TableService tableService = new TableService();
+    private final DishService dishService = new DishService();
+
     private final ObservableList<Order> allOrders = FXCollections.observableArrayList();
     private final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM HH:mm");
 
@@ -68,6 +82,139 @@ public class OrderController {
         ordersTable.setItems(allOrders);
         countLabel.setText("Total : " + allOrders.size() + " commandes");
     }
+
+    // ------------------------------------------------------------------ NOUVELLE COMMANDE
+
+    @FXML
+    private void onNewOrder() {
+        if (!AccessControl.canEdit("orders")) return;
+
+        List<Dish> dishes;
+        List<RestaurantTable> tables;
+        try {
+            dishes = dishService.search(null, null, Boolean.TRUE);
+            tables = tableService.findAll(); // <-- adapte si ton TableService utilise getAll()
+        } catch (ServiceException | SQLException e) {
+            UiHelper.error("Erreur de chargement", e.getMessage());
+            return;
+        }
+
+        if (tables.isEmpty() || dishes.isEmpty()) {
+            UiHelper.info("Commande", "Assurez-vous d'avoir au moins une table et un plat disponible.");
+            return;
+        }
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Nouvelle commande");
+        ButtonType okType = new ButtonType("Enregistrer", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(okType, ButtonType.CANCEL);
+
+        // Sélecteur de table
+        ComboBox<RestaurantTable> tableBox = new ComboBox<>(FXCollections.observableArrayList(tables));
+        tableBox.getSelectionModel().selectFirst();
+
+        // Sélecteur de plat + quantité
+        ComboBox<Dish> dishBox = new ComboBox<>(FXCollections.observableArrayList(dishes));
+        dishBox.getSelectionModel().selectFirst();
+        Spinner<Integer> qtySpinner = new Spinner<>(1, 50, 1);
+        qtySpinner.setPrefWidth(75);
+        Button addItemBtn = new Button("+ Ajouter");
+
+        // Liste temporaire des plats ajoutés à la commande
+        ObservableList<OrderItem> cart = FXCollections.observableArrayList();
+        ListView<OrderItem> cartList = new ListView<>(cart);
+        cartList.setPrefHeight(160);
+        cartList.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(OrderItem item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getQuantite() + "x " + item.getPlatNom() + " — " + UiHelper.money(item.getQuantite() * item.getPrixUnitaire()));
+                }
+            }
+        });
+
+        Label totalLabel = new Label("Total : 0 DH");
+        totalLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+
+        addItemBtn.setOnAction(e -> {
+            Dish d = dishBox.getValue();
+            if (d == null) return;
+            int qty = qtySpinner.getValue();
+            double price = d.getPrice().doubleValue();
+            cart.add(new OrderItem(d.getId(), d.getName(), qty, price, ""));
+            double sum = cart.stream().mapToDouble(i -> i.getQuantite() * i.getPrixUnitaire()).sum();
+            totalLabel.setText("Total : " + UiHelper.money(sum));
+        });
+
+        Button removeBtn = new Button("Retirer la ligne");
+        removeBtn.setOnAction(e -> {
+            OrderItem sel = cartList.getSelectionModel().getSelectedItem();
+            if (sel != null) {
+                cart.remove(sel);
+                double sum = cart.stream().mapToDouble(i -> i.getQuantite() * i.getPrixUnitaire()).sum();
+                totalLabel.setText("Total : " + UiHelper.money(sum));
+            }
+        });
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(12));
+        grid.addRow(0, new Label("Table *"), tableBox);
+
+        HBox addRow = new HBox(8, dishBox, qtySpinner, addItemBtn);
+        addRow.setAlignment(Pos.CENTER_LEFT);
+        grid.addRow(1, new Label("Plat *"), addRow);
+
+        VBox cartBox = new VBox(6, cartList, new HBox(10, removeBtn, totalLabel));
+        dialog.getDialogPane().setContent(new VBox(10, grid, new Label("Plats de la commande :"), cartBox));
+
+        // Remplace uniquement le bloc "ok.addEventFilter(...)" dans onNewOrder() par ceci :
+        Button ok = (Button) dialog.getDialogPane().lookupButton(okType);
+        ok.addEventFilter(ActionEvent.ACTION, ev -> {
+            if (cart.isEmpty()) {
+                UiHelper.info("Commande", "Ajoutez au moins un plat à la commande.");
+                ev.consume();
+                return;
+            }
+            RestaurantTable t = tableBox.getValue();
+            int tableId = t.getId();
+            int serveurId = UserSession.getCurrentUser() != null
+                    ? UserSession.getCurrentUser().getId() : 1;
+
+            if (UserSession.isDemoMode()) {
+                Order order = new Order();
+                order.setId(allOrders.size() + 1);
+                order.setTableId(tableId);
+                order.setTableNumero(t.getNumero());
+                order.setServeurId(serveurId);
+                order.setServeurNom(UserSession.getCurrentUser() != null
+                        ? UserSession.getCurrentUser().getPrenom() + " " + UserSession.getCurrentUser().getNom()
+                        : "Admin");
+                order.setStatut(OrderStatus.EN_ATTENTE);
+                order.setDateCreation(LocalDateTime.now());
+                order.setItems(new ArrayList<>(cart));
+                order.recalculateTotal();
+                allOrders.add(0, order);
+                countLabel.setText("Total : " + allOrders.size() + " commandes");
+            } else {
+                try {
+                    orderService.createOrder(tableId, serveurId, new ArrayList<>(cart));
+                    loadOrders();
+                } catch (SQLException | IllegalArgumentException ex) {
+                    UiHelper.error("Erreur", ex.getMessage());
+                    ev.consume();
+                }
+            }
+        });
+
+        dialog.showAndWait();
+    }
+
+    // ------------------------------------------------------------------ FILTRES & STATUTS
 
     @FXML private void onFilterAll()      { filterBy(null); }
     @FXML private void onFilterPending()  { filterBy(OrderStatus.EN_ATTENTE); }

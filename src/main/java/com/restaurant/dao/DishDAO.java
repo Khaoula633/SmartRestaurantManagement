@@ -10,8 +10,8 @@ import java.util.List;
 public class DishDAO {
 
     private static final String BASE =
-            "SELECT p.id, p.categorie_id, p.nom, p.description, p.prix, p.disponible, c.nom AS categorie "
-          + "FROM plats p JOIN categories c ON c.id = p.categorie_id";
+            "SELECT p.id, p.categorie_id, p.nom, p.description, p.prix, p.disponible, p.image_path, c.nom AS categorie "
+                    + "FROM plats p JOIN categories c ON c.id = p.categorie_id";
 
     private static Dish map(ResultSet rs) throws SQLException {
         Dish d = new Dish();
@@ -21,6 +21,7 @@ public class DishDAO {
         d.setDescription(rs.getString("description"));
         d.setPrice(rs.getBigDecimal("prix"));
         d.setAvailable(rs.getBoolean("disponible"));
+        d.setImagePath(rs.getString("image_path"));
         d.setCategoryName(rs.getString("categorie"));
         return d;
     }
@@ -76,7 +77,7 @@ public class DishDAO {
     }
 
     public int insert(Dish d) throws SQLException {
-        String sql = "INSERT INTO plats (categorie_id, nom, description, prix, disponible) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO plats (categorie_id, nom, description, prix, disponible, image_path) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, d.getCategoryId());
@@ -84,6 +85,7 @@ public class DishDAO {
             ps.setString(3, d.getDescription());
             ps.setBigDecimal(4, d.getPrice());
             ps.setBoolean(5, d.isAvailable());
+            ps.setString(6, d.getImagePath());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) d.setId(keys.getInt(1));
@@ -93,7 +95,7 @@ public class DishDAO {
     }
 
     public void update(Dish d) throws SQLException {
-        String sql = "UPDATE plats SET categorie_id = ?, nom = ?, description = ?, prix = ?, disponible = ? WHERE id = ?";
+        String sql = "UPDATE plats SET categorie_id = ?, nom = ?, description = ?, prix = ?, disponible = ?, image_path = ? WHERE id = ?";
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, d.getCategoryId());
@@ -101,7 +103,8 @@ public class DishDAO {
             ps.setString(3, d.getDescription());
             ps.setBigDecimal(4, d.getPrice());
             ps.setBoolean(5, d.isAvailable());
-            ps.setInt(6, d.getId());
+            ps.setString(6, d.getImagePath());
+            ps.setInt(7, d.getId());
             ps.executeUpdate();
         }
     }
@@ -130,8 +133,8 @@ public class DishDAO {
      */
     public int disableUnpreparableDishes(Connection c) throws SQLException {
         String sql = "UPDATE plats p SET p.disponible = FALSE WHERE p.disponible = TRUE AND EXISTS ("
-                   + "SELECT 1 FROM recettes r JOIN ingredients i ON i.id = r.ingredient_id "
-                   + "WHERE r.plat_id = p.id AND i.quantite_stock < r.quantite)";
+                + "SELECT 1 FROM recettes r JOIN ingredients i ON i.id = r.ingredient_id "
+                + "WHERE r.plat_id = p.id AND i.quantite_stock < r.quantite)";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             return ps.executeUpdate();
         }

@@ -13,6 +13,8 @@
                 <Label text="Gestion du Menu" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="countLabel" styleClass="muted"/>
+                <Button text="Recettes" onAction="#onOpenRecipes" styleClass="secondary-button"/>
+                <Button text="Catégories" onAction="#onOpenCategories" styleClass="secondary-button"/>
                 <Button text="+ Ajouter un plat" onAction="#onAddDish" styleClass="primary-button"/>
             </HBox>
             <HBox spacing="10" alignment="CENTER_LEFT">

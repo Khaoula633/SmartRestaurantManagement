@@ -178,8 +178,9 @@ public class ReservationController {
         Spinner<Integer> persons = new Spinner<>(1, 20, 2);
         persons.setMaxWidth(Double.MAX_VALUE);
         List<String> hours = new ArrayList<>();
-        for (LocalTime t = LocalTime.of(11, 0); !t.isAfter(LocalTime.of(23, 30)); t = t.plusMinutes(30)) {
-            hours.add(HOUR.format(t));
+        for (int h = 11; h <= 23; h++) {
+            hours.add(HOUR.format(LocalTime.of(h, 0)));
+            hours.add(HOUR.format(LocalTime.of(h, 30)));
         }
         ComboBox<String> hour = new ComboBox<>(FXCollections.observableArrayList(hours));
         hour.setValue("20:00");
