@@ -1,0 +1,43 @@
+/* Styles des écrans de Wissal — thème bleu nuit / orange (maquettes).
+   À fusionner dans style.css (fichier [TOUS]) lors de l'intégration si besoin. */
+.root { -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-font-size: 13px; }
+.page { -fx-background-color: #f4f6fb; -fx-padding: 18; }
+.page-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #17181C; }
+.muted { -fx-text-fill: #7a8499; }
+.field-label { -fx-text-fill: #17181C; -fx-font-weight: bold; }
+
+.form-panel { -fx-background-color: white; -fx-padding: 16; -fx-background-radius: 10;
+              -fx-effect: dropshadow(gaussian, rgba(11,26,58,0.10), 10, 0, 0, 2); }
+.form-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #17181C; }
+
+.primary-button { -fx-background-color: #F5821F; -fx-text-fill: white; -fx-font-weight: bold;
+                  -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16; }
+.primary-button:hover { -fx-background-color: #DD6F10; }
+.secondary-button { -fx-background-color: #e8ecf6; -fx-text-fill: #17181C; -fx-background-radius: 8;
+                    -fx-cursor: hand; -fx-padding: 6 12; }
+.secondary-button:hover { -fx-background-color: #d6dcee; }
+.danger-button { -fx-background-color: #fde2e2; -fx-text-fill: #c62828; -fx-background-radius: 8;
+                 -fx-cursor: hand; -fx-padding: 6 12; }
+.danger-button:hover { -fx-background-color: #f9c9c9; }
+
+.table-view { -fx-background-radius: 10; -fx-border-radius: 10; }
+.table-view .column-header-background { -fx-background-color: #17181C; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }
+.low-stock-row, .low-stock-row:odd, .low-stock-row:even { -fx-background-color: #fff1e6; }
+.low-stock-row .table-cell { -fx-text-fill: #C2620C; -fx-font-weight: bold; }
+
+.alert-banner { -fx-background-color: #fff1e6; -fx-text-fill: #C2620C; -fx-font-weight: bold;
+                -fx-padding: 10 14; -fx-background-radius: 8; -fx-border-color: #F5821F;
+                -fx-border-radius: 8; }
+.status-ok { -fx-text-fill: #2e7d32; -fx-font-weight: bold; }
+.status-warn { -fx-text-fill: #C2620C; -fx-font-weight: bold; }
+
+/* Cartes du menu */
+.dish-card { -fx-background-color: white; -fx-padding: 6; -fx-background-radius: 10;
+             -fx-effect: dropshadow(gaussian, rgba(11,26,58,0.12), 10, 0, 0, 2); }
+.dish-card-off { -fx-opacity: 0.65; }
+.dish-image-placeholder { -fx-background-color: #e8ecf6; -fx-background-radius: 8; -fx-font-size: 34px; }
+.dish-name { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #17181C; }
+.dish-price { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #F5821F; }
+.badge-ok { -fx-background-color: #dff5e3; -fx-text-fill: #2e7d32; -fx-padding: 2 8; -fx-background-radius: 10; -fx-font-size: 11px; }
+.badge-off { -fx-background-color: #fde2e2; -fx-text-fill: #c62828; -fx-padding: 2 8; -fx-background-radius: 10; -fx-font-size: 11px; }
