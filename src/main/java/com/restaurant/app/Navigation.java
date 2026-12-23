@@ -1,6 +1,7 @@
 package com.restaurant.app;
 
 import com.restaurant.controller.MainLayoutController;
+import com.restaurant.session.AccessControl;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
@@ -39,6 +40,9 @@ public final class Navigation {
             layoutRoot = null;
             setRoot(loadFxml(fxmlName));
             return;
+        }
+        if (!AccessControl.canAccess(fxmlName)) {
+            return; // page interdite pour ce rôle
         }
         if (layout == null) {
             try {

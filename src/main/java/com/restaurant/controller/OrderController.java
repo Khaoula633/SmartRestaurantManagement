@@ -4,6 +4,7 @@ import com.restaurant.model.Order;
 import com.restaurant.model.OrderItem;
 import com.restaurant.model.enums.OrderStatus;
 import com.restaurant.service.OrderService;
+import com.restaurant.session.AccessControl;
 import com.restaurant.session.UserSession;
 import com.restaurant.util.UiHelper;
 import javafx.beans.property.SimpleStringProperty;
@@ -11,6 +12,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
@@ -28,6 +30,7 @@ public class OrderController {
     @FXML private TableColumn<Order, String> colTotal;
     @FXML private TableColumn<Order, String> colStatus;
     @FXML private Label countLabel;
+    @FXML private HBox actionBar;
 
     private final OrderService orderService = new OrderService();
     private final ObservableList<Order> allOrders = FXCollections.observableArrayList();
@@ -42,6 +45,10 @@ public class OrderController {
                 d.getValue().getDateCreation() != null ? d.getValue().getDateCreation().format(fmt) : ""));
         colTotal.setCellValueFactory(d -> new SimpleStringProperty(UiHelper.money(d.getValue().getTotal())));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatut().name()));
+
+        boolean editable = AccessControl.canEdit("orders");
+        actionBar.setVisible(editable);
+        actionBar.setManaged(editable);
 
         loadOrders();
     }
@@ -90,6 +97,7 @@ public class OrderController {
     private void onCancelOrder() { changeSelectedStatus(OrderStatus.ANNULEE); }
 
     private void changeSelectedStatus(OrderStatus newStatus) {
+        if (!AccessControl.canEdit("orders")) return;
         Order selected = ordersTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             UiHelper.info("Commande", "Sélectionnez une commande.");

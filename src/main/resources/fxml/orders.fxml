@@ -36,7 +36,7 @@
         </columns>
     </TableView>
 
-    <HBox spacing="10" alignment="CENTER_RIGHT">
+    <HBox fx:id="actionBar" spacing="10" alignment="CENTER_RIGHT">
         <Button text="Envoyer en cuisine" styleClass="btn-primary" onAction="#onMarkPreparing"/>
         <Button text="Marquer prête" onAction="#onMarkReady"/>
         <Button text="Marquer servie" onAction="#onMarkServed"/>

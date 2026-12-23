@@ -4,6 +4,7 @@ import com.restaurant.app.Navigation;
 import com.restaurant.model.User;
 import com.restaurant.model.enums.RoleType;
 import com.restaurant.service.AuthService;
+import com.restaurant.session.AccessControl;
 import com.restaurant.session.UserSession;
 import com.restaurant.util.UiHelper;
 import javafx.fxml.FXML;
@@ -34,7 +35,7 @@ public class LoginController {
         URL bg = getClass().getResource("/images/login.png");
         if (bg != null) {
             leftPane.setStyle("-fx-background-image: url('" + bg.toExternalForm() + "');"
-                + "-fx-background-size: cover; -fx-background-position: center;");
+                    + "-fx-background-size: cover; -fx-background-position: center;");
         }
     }
 
@@ -60,7 +61,7 @@ public class LoginController {
             if (user.isPresent()) {
                 UserSession.setDemoMode(false);
                 UserSession.login(user.get());
-                Navigation.goTo("dashboard");
+                Navigation.goTo(AccessControl.homePage(user.get().getRole()));
             } else {
                 showError("Identifiant ou mot de passe incorrect.");
             }

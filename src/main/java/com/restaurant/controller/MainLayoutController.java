@@ -2,6 +2,7 @@ package com.restaurant.controller;
 
 import com.restaurant.app.Navigation;
 import com.restaurant.model.User;
+import com.restaurant.session.AccessControl;
 import com.restaurant.session.UserSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -29,6 +30,14 @@ public class MainLayoutController {
             userLabel.setText(prenom + " ▾");
             avatarLabel.setText(prenom.isEmpty() ? "?" : prenom.substring(0, 1).toUpperCase());
         }
+        // N'affiche que les boutons autorisés pour le rôle connecté
+        for (Node node : sidebar.getChildren()) {
+            if (node instanceof Button && !"logout".equals(node.getId())) {
+                boolean allowed = AccessControl.canAccess(node.getId());
+                node.setVisible(allowed);
+                node.setManaged(allowed);
+            }
+        }
         demoLabel.setVisible(UserSession.isDemoMode());
         demoLabel.setManaged(UserSession.isDemoMode());
     }
@@ -52,7 +61,7 @@ public class MainLayoutController {
         scroll.getStyleClass().add("page-scroll");
         content.getChildren().setAll(scroll);
 
-        String active = "floorplan".equals(page) ? "tables" : page;
+        String active = AccessControl.section(page);
         for (Node node : sidebar.getChildren()) {
             if (node instanceof Button) {
                 node.getStyleClass().remove("sidebar-button-active");
