@@ -45,10 +45,7 @@ public class LoginController {
     }
 
     @FXML
-    private void onSignUp() { UiHelper.info("Inscription", "Les comptes sont créés par le gérant."); }
-
-    @FXML
-    private void onGoogle() { UiHelper.info("Google", "La connexion Google n'est pas encore disponible."); }
+    private void onSignUp() { com.restaurant.app.Navigation.goTo("register"); }
 
     @FXML
     private void onLogin() {

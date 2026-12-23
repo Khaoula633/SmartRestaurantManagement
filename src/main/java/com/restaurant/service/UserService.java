@@ -57,4 +57,10 @@ public class UserService {
         }
         if (u.getRole() == null) throw new IllegalArgumentException("Choisissez un rôle.");
     }
+
+    public void register(User u, String plainPassword) throws SQLException {
+        u.setRole(com.restaurant.model.enums.RoleType.SERVEUR);
+        u.setActif(false);
+        create(u, plainPassword);
+    }
 }

@@ -34,10 +34,10 @@ public final class Navigation {
     }
 
     public static void goTo(String fxmlName) {
-        if ("login".equals(fxmlName)) {
+        if ("login".equals(fxmlName) || "register".equals(fxmlName)) {
             layout = null;
             layoutRoot = null;
-            setRoot(loadFxml("login"));
+            setRoot(loadFxml(fxmlName));
             return;
         }
         if (layout == null) {
