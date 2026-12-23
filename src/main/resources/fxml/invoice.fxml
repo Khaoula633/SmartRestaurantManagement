@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<!-- [ABDELHADI] Écran : invoice -->
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Invoice - à développer" styleClass="placeholder"/>
-</StackPane>
+<!-- [ABDELHADI] Facturation -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.InvoiceController" spacing="16">
+    <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox>
+            <Label text="Facturation" styleClass="page-title"/>
+            <Label text="Historique des factures générées" styleClass="muted"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualiser" styleClass="btn-primary" onAction="#refresh"/>
+    </HBox>
+
+    <TableView fx:id="invoiceTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNumber" text="N° Facture" prefWidth="130"/>
+            <TableColumn fx:id="colOrder" text="Commande" prefWidth="130"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
+            <TableColumn fx:id="colSubTotal" text="Sous-total" prefWidth="120"/>
+            <TableColumn fx:id="colTva" text="TVA" prefWidth="110"/>
+            <TableColumn fx:id="colTotal" text="Total TTC" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>
